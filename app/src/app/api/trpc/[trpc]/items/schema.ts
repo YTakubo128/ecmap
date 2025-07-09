@@ -1,0 +1,43 @@
+import type { Prisma } from '@prisma/generated/client';
+import { z } from 'zod';
+import type { itemWithCategory } from './router';
+
+export type ItemWithCategory = Prisma.ItemGetPayload<typeof itemWithCategory>;
+
+/**
+ * アイテム（商品）作成用のZodスキーマ
+ */
+export const CreateItemSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, { message: '商品名を入力してください。' })
+    .max(30, { message: '商品名は30文字以内で入力してください' }),
+  description: z
+    .string()
+    .trim()
+    .max(180, { message: '商品説明は180文字以内である必要があります。' })
+    .optional(),
+  price: z
+    .number({
+      invalid_type_error: '価格を入力してください。',
+    })
+    .int()
+    .min(0, { message: '価格は0以上の整数である必要があります。' })
+    .max(999999, { message: '価格は最大999,999円までです。' }),
+  categoryId: z
+    .string({
+      invalid_type_error: 'カテゴリを選択してください。',
+    })
+    .min(1, { message: 'カテゴリを選択してください。' }),
+  image: z.string().trim().nullable().optional(),
+});
+
+export type CreateItemInput = z.infer<typeof CreateItemSchema>;
+
+/**
+ * アイテム一覧取得用のZodスキーマ
+ */
+export const SearchItemsSchema = z.object({
+  searchWord: z.string().trim().nullable().optional(),
+});
