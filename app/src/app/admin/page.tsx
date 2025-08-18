@@ -1,8 +1,9 @@
 'use client';
 
+import Link from 'next/link';
+import { AdminItemCardsList } from '@/components/common/item-card-list-admin';
 import { buttonVariants } from '@/components/ui/button';
 import { pages } from '@/config/site';
-import Link from 'next/link';
 
 export default function AdminPage() {
   return (
@@ -14,6 +15,7 @@ export default function AdminPage() {
         >
           商品登録
         </Link>
+        <AdminItemCardsList />
       </div>
     </>
   );
