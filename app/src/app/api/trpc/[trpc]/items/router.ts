@@ -9,6 +9,7 @@ export const itemWithCategory = Prisma.validator<Prisma.ItemDefaultArgs>()({
 });
 
 export const itemRouter = router({
+  //show item
   index: publicProcedure.input(SearchItemsSchema).query(async ({ input }) => {
     const { searchWord } = input;
 
@@ -32,6 +33,7 @@ export const itemRouter = router({
     return items;
   }),
 
+  //store item
   store: publicProcedure.input(CreateItemSchema).mutation(async ({ input }) => {
     try {
       const newItem = await prisma.item.create({
@@ -50,4 +52,12 @@ export const itemRouter = router({
       });
     }
   }),
+
+  //delete item
+  // delete: publicProcedure.input(DeleteItem).mutation(async ({ input }) => {
+
+  // });
+
+  //edit item
+  //edit:
 });
