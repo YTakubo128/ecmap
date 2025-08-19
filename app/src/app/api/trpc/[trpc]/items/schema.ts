@@ -43,6 +43,11 @@ export const SearchItemsSchema = z.object({
 });
 
 /**
+ * アイテム1件のZodスキーマ
+ */
+export const SearchItemSchema = z.number();
+
+/**
  * アイテム削除用ののZodスキーマ
  */
 export const DeleteItemSchema = z.number();

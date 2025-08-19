@@ -5,6 +5,7 @@ import { publicProcedure, router } from '@/server/trpc';
 import {
   CreateItemSchema,
   DeleteItemSchema,
+  SearchItemSchema,
   SearchItemsSchema,
 } from './schema';
 
@@ -13,7 +14,7 @@ export const itemWithCategory = Prisma.validator<Prisma.ItemDefaultArgs>()({
 });
 
 export const itemRouter = router({
-  //show item
+  //get all items
   index: publicProcedure.input(SearchItemsSchema).query(async ({ input }) => {
     const { searchWord } = input;
 
@@ -38,6 +39,19 @@ export const itemRouter = router({
     });
 
     return items;
+  }),
+
+  //get one item
+  item: publicProcedure.input(SearchItemSchema).query(async ({ input }) => {
+    const searchId = input;
+
+    const item = await prisma.item.findUnique({
+      where: {
+        id: searchId,
+      },
+    });
+
+    return item;
   }),
 
   //store item
@@ -89,5 +103,5 @@ export const itemRouter = router({
     }),
 
   //edit item
-  //edit:
+  //edit: publicProcedure.input(),
 });
