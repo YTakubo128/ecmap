@@ -14,6 +14,7 @@ export const itemRouter = router({
     const { searchWord } = input;
 
     const where: Prisma.ItemWhereInput = {};
+    // 検索ワードがあった時の処理
     if (searchWord) {
       where.category = {
         name: { contains: searchWord, mode: 'insensitive' },
@@ -25,7 +26,9 @@ export const itemRouter = router({
     ];
 
     const items = await prisma.item.findMany({
-      where,
+      where: {
+        deleted_at: null,
+      },
       ...itemWithCategory,
       orderBy,
     });
