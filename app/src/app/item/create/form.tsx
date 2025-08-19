@@ -36,6 +36,7 @@ export function ItemCreateForm() {
 
   const { data: categories } = trpc.categoryRouter.list.useQuery();
 
+  //API送信
   const mutation = trpc.itemRouter.store.useMutation({
     onSuccess: () => {
       toast.success('商品を登録しました');
@@ -46,6 +47,7 @@ export function ItemCreateForm() {
     },
   });
 
+  //API実行
   const handleSubmit = (data: CreateItemInput) => {
     mutation.mutate(data);
   };

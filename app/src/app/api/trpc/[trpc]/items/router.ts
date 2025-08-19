@@ -2,7 +2,11 @@ import { Prisma } from '@prisma/generated/client';
 import { TRPCError } from '@trpc/server';
 import { prisma } from '@/lib/prisma';
 import { publicProcedure, router } from '@/server/trpc';
-import { CreateItemSchema, SearchItemsSchema } from './schema';
+import {
+  CreateItemSchema,
+  DeleteItemSchema,
+  SearchItemsSchema,
+} from './schema';
 
 export const itemWithCategory = Prisma.validator<Prisma.ItemDefaultArgs>()({
   include: { category: true },
@@ -57,9 +61,32 @@ export const itemRouter = router({
   }),
 
   //delete item
-  // delete: publicProcedure.input(DeleteItem).mutation(async ({ input }) => {
+  delete: publicProcedure
+    .input(DeleteItemSchema)
+    .mutation(async ({ input }) => {
+      try {
+        const id = input;
+        const dateDelete = new Date();
 
-  // });
+        // prismaに送信
+        const deleteItem = await prisma.item.update({
+          where: {
+            id: id,
+          },
+          data: {
+            deleted_at: dateDelete,
+          },
+        });
+        return deleteItem;
+      } catch {
+        // その他の予期せぬエラー
+        throw new TRPCError({
+          code: 'INTERNAL_SERVER_ERROR',
+          message:
+            '予期せぬエラーが発生しました。時間をおいて再度お試しください。',
+        });
+      }
+    }),
 
   //edit item
   //edit:

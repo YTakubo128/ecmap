@@ -41,3 +41,8 @@ export type CreateItemInput = z.infer<typeof CreateItemSchema>;
 export const SearchItemsSchema = z.object({
   searchWord: z.string().trim().nullable().optional(),
 });
+
+/**
+ * アイテム削除用ののZodスキーマ
+ */
+export const DeleteItemSchema = z.number();

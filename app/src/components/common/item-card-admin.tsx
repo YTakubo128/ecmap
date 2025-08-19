@@ -3,6 +3,8 @@
 import { images } from '@constants/image';
 import type { ItemWithCategory } from '@trpc/items/schema';
 import Image from 'next/image';
+import { toast } from 'sonner';
+import { trpc } from '@/app/_trpc/client-api';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -18,9 +20,18 @@ type ItemCardProps = {
 };
 
 export const ItemCardAdmin = ({ item }: ItemCardProps) => {
+  const mutation = trpc.itemRouter.delete.useMutation({
+    onSuccess: () => {
+      toast.success('アイテムを削除しました');
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
   //削除ボタン処理
   const handleDeleteClick = () => {
-    console.log(item.id);
+    const id = item.id;
+    mutation.mutate(id);
   };
 
   const image = Object.values(images).find((image) => image.key === item.image);
