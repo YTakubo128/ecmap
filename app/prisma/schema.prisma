@@ -15,13 +15,13 @@ datasource db {
 }
 
 model Item {
-  id          Int     @id @default(autoincrement())
+  id          Int       @id @default(autoincrement())
   name        String
   description String?
   price       Int
-  categoryId  Int     @map("category_id")
+  categoryId  Int       @map("category_id")
   image       String?
-  isDeleted   Boolean
+  deleted_at  DateTime?
 
   category Category @relation(fields: [categoryId], references: [id])
 
