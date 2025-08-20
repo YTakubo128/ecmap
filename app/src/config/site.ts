@@ -14,4 +14,9 @@ export const pages = {
     id: 'admin',
     isAdmin: true,
   },
+  itemEdit: {
+    routePath: '/admin/edit',
+    id: 'item/edit',
+    isAdmin: true,
+  },
 };

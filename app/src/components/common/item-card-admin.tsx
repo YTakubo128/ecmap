@@ -3,9 +3,10 @@
 import { images } from '@constants/image';
 import type { ItemWithCategory } from '@trpc/items/schema';
 import Image from 'next/image';
+import Link from 'next/link';
 import { toast } from 'sonner';
 import { trpc } from '@/app/_trpc/client-api';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -13,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { pages } from '@/config/site';
 import { TypographyP } from '../ui/typography';
 
 type ItemCardProps = {
@@ -33,6 +35,11 @@ export const ItemCardAdmin = ({ item }: ItemCardProps) => {
     const id = item.id;
     mutation.mutate(id);
   };
+
+  //編集ボタン処理　TODO:そのうちモーダルにする
+  // const handleEditClick = () => {
+  //   console.log('handleEditClick');
+  // };
 
   const image = Object.values(images).find((image) => image.key === item.image);
 
@@ -79,7 +86,12 @@ export const ItemCardAdmin = ({ item }: ItemCardProps) => {
         </CardContent>
       </div>
       <div className="flex flex-col px-6 mb-10">
-        <Button className="mb-3">編集</Button>
+        <Link
+          className="mb-3 w-full text-center bg-black"
+          href={`${pages.itemEdit.routePath}/${item.id}`}
+        >
+          編集
+        </Link>
         <Button onClick={handleDeleteClick}>削除</Button>
       </div>
     </Card>
