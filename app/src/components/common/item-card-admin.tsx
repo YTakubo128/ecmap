@@ -87,7 +87,7 @@ export const ItemCardAdmin = ({ item }: ItemCardProps) => {
       </div>
       <div className="flex flex-col px-6 mb-10">
         <Link
-          className="mb-3 w-full text-center bg-black"
+          className={`${buttonVariants({ variant: 'default' })} ${'mb-3'}`}
           href={`${pages.itemEdit.routePath}/${item.id}`}
         >
           編集
