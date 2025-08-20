@@ -44,7 +44,7 @@ export const itemRouter = router({
 
   //get one item
   item: publicProcedure.input(SearchItemSchema).query(async ({ input }) => {
-    const searchId: number = input;
+    const searchId = input;
 
     const item = await prisma.item.findFirst({
       where: {

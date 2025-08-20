@@ -22,15 +22,24 @@ interface Props {
 
 export function ItemEditForm({ editId }: Props) {
   editId = Number(editId);
+
+  const {
+    data: item,
+    isLoading,
+    isError,
+  } = trpc.itemRouter.item.useQuery(editId);
+
+  console.log(typeof item?.categoryId);
+
   const form = useForm<EditItemInput>({
     resolver: zodResolver(EditItemSchema),
     defaultValues: {
       id: editId,
-      name: '',
-      description: '',
-      price: 0,
+      name: item?.name ?? '',
+      description: item?.description ?? '',
+      price: item?.price ?? 0,
       categoryId: '',
-      image: null,
+      image: item?.image ?? null,
     },
   });
   const imageSelectOptions = convertImagesToSelectOptions();
@@ -65,6 +74,25 @@ export function ItemEditForm({ editId }: Props) {
       label: category.name,
       value: String(category.id),
     })) || [];
+
+  /*
+   ** 編集前の値を取得したときにエラー吐いたとき用
+   */
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8 text-center">
+        <TypographyP>商品データを読み込み中...</TypographyP>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="container mx-auto px-4 py-8 text-center text-red-500">
+        <TypographyP>データの取得に失敗しました</TypographyP>
+      </div>
+    );
+  }
 
   return (
     <Form {...form}>
