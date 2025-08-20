@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { type CreateItemInput, CreateItemSchema } from '@trpc/items/schema';
+import { type EditItemInput, EditItemSchema } from '@trpc/items/schema';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -21,17 +21,11 @@ interface Props {
 }
 
 export function ItemEditForm({ editId }: Props) {
-  console.log(editId);
-  // const {
-  //   data: items,
-  //   isLoading,
-  //   isError,
-  // } = trpc.itemRouter.item.useQuery();
-
-  //デフォルト値を書き換え前の情報にする
-  const form = useForm<CreateItemInput>({
-    resolver: zodResolver(CreateItemSchema),
+  editId = Number(editId);
+  const form = useForm<EditItemInput>({
+    resolver: zodResolver(EditItemSchema),
     defaultValues: {
+      id: editId,
       name: '',
       description: '',
       price: 0,
@@ -50,9 +44,9 @@ export function ItemEditForm({ editId }: Props) {
   const { data: categories } = trpc.categoryRouter.list.useQuery();
 
   //API送信
-  const mutation = trpc.itemRouter.store.useMutation({
+  const mutation = trpc.itemRouter.edit.useMutation({
     onSuccess: () => {
-      toast.success('商品を登録しました');
+      toast.success('商品を編集しました');
       form.reset();
     },
     onError: (error) => {
@@ -61,7 +55,8 @@ export function ItemEditForm({ editId }: Props) {
   });
 
   //API実行
-  const handleSubmit = (data: CreateItemInput) => {
+  const handleSubmit = (data: EditItemInput) => {
+    console.log(data);
     mutation.mutate(data);
   };
 

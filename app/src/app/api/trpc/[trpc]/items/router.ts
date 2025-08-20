@@ -5,6 +5,7 @@ import { publicProcedure, router } from '@/server/trpc';
 import {
   CreateItemSchema,
   DeleteItemSchema,
+  EditItemSchema,
   SearchItemSchema,
   SearchItemsSchema,
 } from './schema';
@@ -43,9 +44,9 @@ export const itemRouter = router({
 
   //get one item
   item: publicProcedure.input(SearchItemSchema).query(async ({ input }) => {
-    const searchId = input;
+    const searchId: number = input;
 
-    const item = await prisma.item.findUnique({
+    const item = await prisma.item.findFirst({
       where: {
         id: searchId,
       },
@@ -103,5 +104,21 @@ export const itemRouter = router({
     }),
 
   //edit item
-  //edit: publicProcedure.input(),
+  edit: publicProcedure.input(EditItemSchema).mutation(async ({ input }) => {
+    try {
+      const editItem = await prisma.item.update({
+        where: {
+          id: input.id,
+        },
+        data: {
+          name: input.name,
+          description: input.description,
+          price: input.price,
+          categoryId: parseInt(input.categoryId),
+          image: input.image,
+        },
+      });
+      return editItem;
+    } catch {}
+  }),
 });
