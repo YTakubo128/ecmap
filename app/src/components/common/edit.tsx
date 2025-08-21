@@ -16,9 +16,9 @@ import { Form } from '@/components/ui/form';
 import { TypographyP } from '@/components/ui/typography';
 import { convertImagesToSelectOptions, images } from '@/constants/image';
 
-interface Props {
+type Props = {
   editId: number;
-}
+};
 
 export function ItemEditForm({ editId }: Props) {
   editId = Number(editId);
