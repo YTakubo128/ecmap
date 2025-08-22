@@ -39,6 +39,8 @@ export const itemRouter = router({
       orderBy,
     });
 
+    console.log(items);
+
     return items;
   }),
 

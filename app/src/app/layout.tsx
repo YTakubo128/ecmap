@@ -15,9 +15,7 @@ export default function RootLayout({
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY;
   const path = usePathname();
   const isTop = path === '/';
-
-  console.log(path);
-
+  
   return (
     <html lang="jp">
       <head>

@@ -7,7 +7,7 @@ import { ItemCard } from '@/components/common/item-card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TypographyH1, TypographyP } from '@/components/ui/typography';
-import GoogleMap from '@/components/common/google-map';
+import GoogleMap from '@/components/common/test-map';
 
 export default function ItemCardsList() {
   const [searchText, setSearchText] = useState('');
@@ -41,7 +41,7 @@ export default function ItemCardsList() {
   }
 
   return (
-    <div className="container w-dvh">
+    <div className="w-full h-full">
       <GoogleMap/>   
     </div>
   );
