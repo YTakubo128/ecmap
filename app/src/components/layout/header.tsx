@@ -14,7 +14,7 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
+    <header className="absolute top-0 z-50 w-full border-b bg-background/50 backdrop-blur">
       <div className="flex h-20 w-full items-center justify-between px-3">
         <TypographyP className="text-lg font-bold">LATETOWN</TypographyP>
         {isAdminPage ? (

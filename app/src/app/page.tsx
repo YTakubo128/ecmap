@@ -41,10 +41,7 @@ export default function ItemCardsList() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <TypographyH1 className="text-4xl font-bold mb-8 text-center">
-        商品一覧
-      </TypographyH1>
+    <div className="container w-dvh">
 
       <GoogleMap/>
 

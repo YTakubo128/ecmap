@@ -4,9 +4,9 @@ import React, { useEffect, useRef, useState } from 'react';
 // 初期化用の定数
 const INITIALIZE_LAT  = 35.68238;  // 緯度
 const INITIALIZE_LNG  = 139.76556; // 経度
-const INITIALIZE_ZOOM = 15;        // ズームレベル
+const INITIALIZE_ZOOM = 3.5;        // ズームレベル
 
-const INITIALIZE_MAP_WIDTH  = '100%';  // 地図の幅
+const INITIALIZE_MAP_WIDTH  = '100vw';  // 地図の幅
 const INITIALIZE_MAP_HEIGHT = '100vh'; // 地図の高さ
 
 const GoogleMap: React.FC = () => {
