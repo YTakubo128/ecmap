@@ -7,6 +7,7 @@ import { ItemCard } from '@/components/common/item-card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TypographyH1, TypographyP } from '@/components/ui/typography';
+import GoogleMap from '@/components/common/google-map';
 
 export default function ItemCardsList() {
   const [searchText, setSearchText] = useState('');
@@ -44,6 +45,8 @@ export default function ItemCardsList() {
       <TypographyH1 className="text-4xl font-bold mb-8 text-center">
         商品一覧
       </TypographyH1>
+
+      <GoogleMap/>
 
       <div className="flex items-center justify-center py-4 gap-2">
         <Input
