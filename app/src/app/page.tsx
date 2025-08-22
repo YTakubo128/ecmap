@@ -42,45 +42,7 @@ export default function ItemCardsList() {
 
   return (
     <div className="container w-dvh">
-
-      <GoogleMap/>
-
-      <div className="flex items-center justify-center py-4 gap-2">
-        <Input
-          placeholder="カテゴリー名で検索"
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
-          className="max-w-sm"
-        />
-        <Button
-          variant="default"
-          onClick={handleSearchClick}
-          className="cursor-pointer"
-        >
-          検索
-        </Button>
-      </div>
-
-      {items && items.length === 0 ? (
-        <TypographyP className="text-center text-gray-600">
-          表示する商品情報がありません。
-        </TypographyP>
-      ) : (
-        <div
-          className="grid
-          grid-cols-1
-          sm:grid-cols-2
-          md:grid-cols-3
-          lg:grid-cols-4
-          gap-6
-          max-w-[1300px]
-          mx-auto"
-        >
-          {items?.map((item: ItemWithCategory) => (
-            <ItemCard key={item.id} item={item} />
-          ))}
-        </div>
-      )}
+      <GoogleMap/>   
     </div>
   );
 }
