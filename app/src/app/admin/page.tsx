@@ -8,14 +8,15 @@ import { pages } from '@/config/site';
 export default function AdminPage() {
   return (
     <>
-      <div className="flex justify-start p-4">
+      <div className="justify-start p-4">
+
+        <AdminItemCardsList /> 
         <Link
           href={pages.itemCreate.routePath}
           className={buttonVariants({ variant: 'default' })}
         >
           商品登録
         </Link>
-        <AdminItemCardsList />
       </div>
     </>
   );

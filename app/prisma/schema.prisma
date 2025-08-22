@@ -22,6 +22,8 @@ model Item {
   categoryId  Int       @map("category_id")
   image       String?
   deleted_at  DateTime?
+  latitude    Decimal?
+  longitude   Decimal?
 
   category Category @relation(fields: [categoryId], references: [id])
 
