@@ -35,7 +35,6 @@ export default function RootLayout({
             <Toaster position="bottom-right" richColors />
             <main className="flex-1">{children}</main>
           </Provider>
-          <Footer />
         </div>
       </body>
     </html>
