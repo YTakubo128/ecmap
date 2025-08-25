@@ -55,8 +55,6 @@ const GoogleMap = () => {
     );
   }
 
-  //console.log(items?.at(0)?.latitude);
-
   return (
     <div>
       {googleMapsApiKey && isTop && (
