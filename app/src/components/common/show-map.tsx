@@ -11,24 +11,10 @@ import {
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useCallback, useState } from 'react';
-import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from 'recharts';
 import { trpc } from '@/app/_trpc/client-api';
 import type { ItemWithCategory } from '@/app/api/trpc/[trpc]/items/schema';
+import CoffeeChart from '@/components/common/coffee-chart';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from '@/components/ui/chart';
 import {
   Dialog,
   DialogContent,
@@ -70,22 +56,6 @@ const GoogleMap = () => {
   } = trpc.itemRouter.index.useQuery({
     searchWord: searchQuery,
   });
-
-  //チャート回りの宣言
-  //TODO:後でコンポーネント化そろそろ冗長になってきた
-  const chartData = [
-    { name: '香り', state: 3 },
-    { name: '酸み', state: 2 },
-    { name: '甘み', state: 5 },
-    { name: 'コク', state: 5 },
-    { name: '苦み', state: 4 },
-  ];
-  const chartConfig = {
-    state: {
-      label: 'State',
-      color: 'var(--chart-1)',
-    },
-  } satisfies ChartConfig;
 
   //front:DBデータ取得中のローディング
   if (isLoading) {
@@ -141,34 +111,13 @@ const GoogleMap = () => {
                     </DialogHeader>
                     {/*infos*/}
                     <div>
-                      <Card className="mb-4">
-                        <CardHeader className="items-center pb-4">
-                          <CardTitle>コーヒーの特徴</CardTitle>
-                          <CardDescription>
-                            数値が高くなるほどクセが強いです
-                          </CardDescription>
-                        </CardHeader>
-                        <CardContent className="pb-0">
-                          <ChartContainer
-                            config={chartConfig}
-                            className="mx-auto aspect-square max-h-[250px]"
-                          >
-                            <RadarChart data={chartData}>
-                              <ChartTooltip
-                                cursor={false}
-                                content={<ChartTooltipContent />}
-                              />
-                              <PolarAngleAxis dataKey="name" domain={[0, 5]} />
-                              <PolarGrid />
-                              <Radar
-                                dataKey="state"
-                                fill="var(--color-desktop)"
-                                fillOpacity={0.6}
-                              />
-                            </RadarChart>
-                          </ChartContainer>
-                        </CardContent>
-                      </Card>
+                      <CoffeeChart
+                        radarAroma={3}
+                        radarSourness={2}
+                        radarSweetness={3}
+                        radarRich={5}
+                        radarBitterness={1}
+                      />
                       {/*set PurchaseAmounts*/}
                       <div className="flex gap-4">
                         <Input
