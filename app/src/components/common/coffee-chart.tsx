@@ -29,7 +29,6 @@ export default function CoffeeChart({
   radarBitterness,
 }: Props) {
   //チャート回りの宣言
-  //TODO:後でコンポーネント化そろそろ冗長になってきた
   const chartData = [
     { name: '香り', state: radarAroma },
     { name: '酸味', state: radarSourness },
