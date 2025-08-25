@@ -22,8 +22,8 @@ model Item {
   categoryId       Int       @map("category_id")
   image            String?
   deleted_at       DateTime?
-  latitude         Decimal?
-  longitude        Decimal?
+  latitude         Decimal   @default(43.06206372951715)
+  longitude        Decimal   @default(141.3547558850882)
   //radar coffee status
   radar_aroma      Int       @default(0)
   radar_sourness   Int       @default(0)
