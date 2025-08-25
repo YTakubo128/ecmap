@@ -83,3 +83,13 @@ export const EditItemSchema = z.object({
 });
 
 export type EditItemInput = z.infer<typeof EditItemSchema>;
+
+/**
+ * カート追加用のZodスキーマ
+ */
+export const AddCartSchema = z.object({
+  itemId: z.number(),
+  amount: z.number()
+});
+
+export type AddCartInput = z.infer<typeof AddCartSchema>;

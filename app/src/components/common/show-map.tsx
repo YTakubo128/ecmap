@@ -14,7 +14,7 @@ import { useCallback, useState } from 'react';
 import { trpc } from '@/app/_trpc/client-api';
 import type { ItemWithCategory } from '@/app/api/trpc/[trpc]/items/schema';
 import CoffeeChart from '@/components/common/coffee-chart';
-import { Button } from '@/components/ui/button';
+
 import {
   Dialog,
   DialogContent,
@@ -23,9 +23,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { TypographyP } from '@/components/ui/typography';
+import FormAddCart from './form-add-cart';
 
 const INITIAL_CAMERA = {
   center: { lat: 35.68238, lng: 139.76556 },
@@ -33,9 +33,6 @@ const INITIAL_CAMERA = {
 };
 
 const GoogleMap = () => {
-  //DB:カートに入れる周り
-  const [inputPurchaseAmount] = useState(100);
-
   //googleMaps:宣言
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY;
   const path = usePathname();
@@ -142,20 +139,8 @@ const GoogleMap = () => {
                               (100gあたり)
                             </Label>
                           </div>
-
-                          {/*set PurchaseAmounts*/}
-                          <Label className="mb-0">購入する(g)</Label>
-                          <div className="flex gap-4">
-                            <Input
-                              type="number"
-                              defaultValue={inputPurchaseAmount}
-                              placeholder="購入量を指定してください(g)"
-                            />
-                            <Button className="bg-orange-300 text-black hover:bg-orange-400 hover:text-white">
-                              カートに入れる
-                            </Button>
-                          </div>
                         </div>
+                        <FormAddCart item={item} />
                       </div>
                     </div>
                   </DialogContent>

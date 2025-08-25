@@ -1,0 +1,53 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import {
+  type AddCartInput,
+  AddCartSchema,
+  type ItemWithCategory,
+} from '@/app/api/trpc/[trpc]/items/schema';
+import { Button } from '@/components/ui/button';
+import { Form } from '@/components/ui/form';
+import { NumberInput } from './number-input';
+
+type Props = {
+  item: ItemWithCategory;
+};
+
+export default function FormAddCart({ item }: Props) {
+  //DB:カートに入れる周り
+  const form = useForm<AddCartInput>({
+    resolver: zodResolver(AddCartSchema),
+    defaultValues: {
+      itemId: item.id,
+      amount: 100,
+    },
+  });
+
+  const handleAddCartClick = (data: AddCartInput) => {
+    console.log('AddCartClick:' + data.amount + data.itemId);
+  };
+  return (
+    <div className="flex gap-4">
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(handleAddCartClick)}
+          className="flex gap-4 items-end"
+        >
+          <NumberInput
+            control={form.control}
+            name="amount"
+            label="購入する(g)"
+            placeholder="購入量を指定してください"
+            withAsterisk
+          />
+          <Button
+            type="submit"
+            className="bg-orange-300 text-black hover:bg-orange-400 hover:text-white"
+          >
+            カートに入れる
+          </Button>
+        </form>
+      </Form>
+    </div>
+  );
+}
