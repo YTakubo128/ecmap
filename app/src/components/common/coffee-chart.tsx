@@ -1,4 +1,10 @@
-import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from 'recharts';
+import {
+  PolarAngleAxis,
+  PolarGrid,
+  PolarRadiusAxis,
+  Radar,
+  RadarChart,
+} from 'recharts';
 import {
   Card,
   CardContent,
@@ -30,11 +36,11 @@ export default function CoffeeChart({
 }: Props) {
   //チャート回りの宣言
   const chartData = [
-    { name: '香り', state: radarAroma },
-    { name: '酸味', state: radarSourness },
-    { name: '甘み', state: radarSweetness },
-    { name: 'コク', state: radarRich },
-    { name: '苦み', state: radarBitterness },
+    { name: '香り', state: radarAroma, fullmark: 10 },
+    { name: '酸味', state: radarSourness, fullmark: 5 },
+    { name: '甘み', state: radarSweetness, fullmark: 5 },
+    { name: 'コク', state: radarRich, fullmark: 5 },
+    { name: '苦み', state: radarBitterness, fullmark: 10 },
   ];
   const chartConfig = {
     state: {
@@ -57,7 +63,8 @@ export default function CoffeeChart({
           >
             <RadarChart data={chartData}>
               <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-              <PolarAngleAxis dataKey="name" domain={[0, 5]} />
+              <PolarAngleAxis dataKey="name" />
+              <PolarRadiusAxis domain={[0, 5]} />
               <PolarGrid />
               <Radar
                 dataKey="state"
