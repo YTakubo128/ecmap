@@ -13,6 +13,7 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useState } from 'react';
 import { trpc } from '@/app/_trpc/client-api';
 import type { ItemWithCategory } from '@/app/api/trpc/[trpc]/items/schema';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -21,6 +22,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import { TypographyP } from '@/components/ui/typography';
 
 const INITIAL_CAMERA = {
@@ -29,10 +31,22 @@ const INITIAL_CAMERA = {
 };
 
 const GoogleMap = () => {
+  //DB:カートに入れる周り
+  const [inputPurchaseAmount, setInputPurchaseAmount] = useState(100);
+
+  //googleMaps:宣言
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY;
   const path = usePathname();
   const isTop = path === '/';
 
+  //googleMaps:カメラ制御周り
+  const [cameraProps, setCameraProps] =
+    useState<MapCameraProps>(INITIAL_CAMERA);
+  const handleCameraChange = useCallback((ev: MapCameraChangedEvent) =>
+    setCameraProps(ev.detail)
+  );
+
+  //DB:データ全件取得
   const [searchQuery] = useState('');
   const {
     data: items,
@@ -41,13 +55,6 @@ const GoogleMap = () => {
   } = trpc.itemRouter.index.useQuery({
     searchWord: searchQuery,
   });
-
-  //カメラ制御周り
-  const [cameraProps, setCameraProps] =
-    useState<MapCameraProps>(INITIAL_CAMERA);
-  const handleCameraChange = useCallback((ev: MapCameraChangedEvent) =>
-    setCameraProps(ev.detail)
-  );
 
   if (isLoading) {
     return (
@@ -99,6 +106,18 @@ const GoogleMap = () => {
                       <DialogTitle>{item.name}</DialogTitle>
                       <DialogDescription>{item.description}</DialogDescription>
                     </DialogHeader>
+                    {/*infos*/}
+                    <div>
+                      {/*set PurchaseAmounts*/}
+                      <div className="flex gap-4">
+                        <Input
+                          type="number"
+                          defaultValue={inputPurchaseAmount}
+                          placeholder="購入量を指定してください"
+                        />
+                        <Button>カートに入れる</Button>
+                      </div>
+                    </div>
                   </DialogContent>
                 </Dialog>
               ))}

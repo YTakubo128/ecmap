@@ -1,6 +1,6 @@
 'use client';
 
-import GoogleMap from '@/components/common/test-map';
+import GoogleMap from '@/components/common/show-map';
 
 export default function ItemCardsList() {
   return (
