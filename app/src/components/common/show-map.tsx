@@ -24,6 +24,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { TypographyP } from '@/components/ui/typography';
 
 const INITIAL_CAMERA = {
@@ -106,7 +107,9 @@ const GoogleMap = () => {
                   {/* Contents */}
                   <DialogContent>
                     <DialogHeader>
-                      <DialogTitle>{item.name}</DialogTitle>
+                      <DialogTitle className="font-black text-4xl">
+                        {item.name}
+                      </DialogTitle>
                       <DialogDescription>{item.description}</DialogDescription>
                     </DialogHeader>
                     {/*infos*/}
@@ -118,14 +121,26 @@ const GoogleMap = () => {
                         radarRich={5}
                         radarBitterness={1}
                       />
+
+                      <Label className="mb-1">価格</Label>
+                      <div className="flex items-center gap-4 mb-4">
+                        <Label className="text-4xl">\{item.price}</Label>
+                        <Label className="text-xl text-gray-400">
+                          (100gあたり)
+                        </Label>
+                      </div>
+
                       {/*set PurchaseAmounts*/}
+                      <Label className="mb-2">購入する(g)</Label>
                       <div className="flex gap-4">
                         <Input
                           type="number"
                           defaultValue={inputPurchaseAmount}
-                          placeholder="購入量を指定してください"
+                          placeholder="購入量を指定してください(g)"
                         />
-                        <Button>カートに入れる</Button>
+                        <Button className="bg-orange-300 text-black hover:bg-orange-400 hover:text-white">
+                          カートに入れる
+                        </Button>
                       </div>
                     </div>
                   </DialogContent>

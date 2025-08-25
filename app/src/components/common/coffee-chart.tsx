@@ -51,7 +51,7 @@ export default function CoffeeChart({
 
   return (
     <div>
-      <Card className="mb-4">
+      <Card className="mb-8">
         <CardHeader className="items-center pb-4">
           <CardTitle>コーヒーの特徴</CardTitle>
           <CardDescription>数値が高くなるほどクセが強いです</CardDescription>
@@ -66,11 +66,7 @@ export default function CoffeeChart({
               <PolarAngleAxis dataKey="name" />
               <PolarRadiusAxis domain={[0, 5]} />
               <PolarGrid />
-              <Radar
-                dataKey="state"
-                fill="var(--color-desktop)"
-                fillOpacity={0.6}
-              />
+              <Radar dataKey="state" fill="#7b5544" fillOpacity={0.8} />
             </RadarChart>
           </ChartContainer>
         </CardContent>
