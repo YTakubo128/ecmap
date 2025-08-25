@@ -44,3 +44,11 @@ model Category {
 
   @@map("categories")
 }
+
+model Cart {
+  id     Int @id @default(autoincrement())
+  itemId Int @default(12)
+  amount Int @default(0)
+
+  @@map("cart")
+}
