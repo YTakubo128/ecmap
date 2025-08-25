@@ -105,42 +105,57 @@ const GoogleMap = () => {
                   </DialogTrigger>
 
                   {/* Contents */}
-                  <DialogContent>
-                    <DialogHeader>
-                      <DialogTitle className="font-black text-4xl">
-                        {item.name}
-                      </DialogTitle>
-                      <DialogDescription>{item.description}</DialogDescription>
-                    </DialogHeader>
-                    {/*infos*/}
-                    <div>
-                      <CoffeeChart
-                        radarAroma={item.radar_aroma}
-                        radarSourness={item.radar_sourness}
-                        radarSweetness={item.radar_sweetness}
-                        radarRich={item.radar_rich}
-                        radarBitterness={item.radar_bitterness}
-                      />
-
-                      <Label className="mb-1">価格</Label>
-                      <div className="flex items-center gap-4 mb-4">
-                        <Label className="text-4xl">\{item.price}</Label>
-                        <Label className="text-xl text-gray-400">
-                          (100gあたり)
-                        </Label>
-                      </div>
-
-                      {/*set PurchaseAmounts*/}
-                      <Label className="mb-2">購入する(g)</Label>
-                      <div className="flex gap-4">
-                        <Input
-                          type="number"
-                          defaultValue={inputPurchaseAmount}
-                          placeholder="購入量を指定してください(g)"
+                  <DialogContent className="sm:max-w-[75%]">
+                    <div className="flex gap-10 mx-auto">
+                      <div className="relative h-full w-auto">
+                        <Image
+                          src="/images/icon_coffee.png"
+                          width={3000}
+                          height={3000}
+                          alt="サムネ"
+                          className="object-cover h-full w-auto"
                         />
-                        <Button className="bg-orange-300 text-black hover:bg-orange-400 hover:text-white">
-                          カートに入れる
-                        </Button>
+                      </div>
+                      <div>
+                        <DialogHeader>
+                          <DialogTitle className="font-black text-4xl">
+                            {item.name}
+                          </DialogTitle>
+                          <DialogDescription>
+                            {item.description}
+                          </DialogDescription>
+                        </DialogHeader>
+                        {/*infos*/}
+                        <div>
+                          <CoffeeChart
+                            radarAroma={item.radar_aroma}
+                            radarSourness={item.radar_sourness}
+                            radarSweetness={item.radar_sweetness}
+                            radarRich={item.radar_rich}
+                            radarBitterness={item.radar_bitterness}
+                          />
+
+                          <Label className="mb-1">価格</Label>
+                          <div className="flex items-center gap-4 mb-4">
+                            <Label className="text-4xl">\{item.price}</Label>
+                            <Label className="text-xl text-gray-400">
+                              (100gあたり)
+                            </Label>
+                          </div>
+
+                          {/*set PurchaseAmounts*/}
+                          <Label className="mb-2">購入する(g)</Label>
+                          <div className="flex gap-4">
+                            <Input
+                              type="number"
+                              defaultValue={inputPurchaseAmount}
+                              placeholder="購入量を指定してください(g)"
+                            />
+                            <Button className="bg-orange-300 text-black hover:bg-orange-400 hover:text-white">
+                              カートに入れる
+                            </Button>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </DialogContent>
