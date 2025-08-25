@@ -107,9 +107,9 @@ const GoogleMap = () => {
                   {/* Contents */}
                   <DialogContent className="sm:max-w-[75%]">
                     <div className="flex gap-10 mx-auto">
-                      <div className="relative h-full w-auto">
+                      <div className="relative h-full w-auto border-r-4">
                         <Image
-                          src="/images/icon_coffee.png"
+                          src={`/images/${item.image}`}
                           width={3000}
                           height={3000}
                           alt="サムネ"
@@ -135,8 +135,8 @@ const GoogleMap = () => {
                             radarBitterness={item.radar_bitterness}
                           />
 
-                          <Label className="mb-1">価格</Label>
-                          <div className="flex items-center gap-4 mb-4">
+                          <Label className="mb-0">価格</Label>
+                          <div className="flex items-center gap-4 mb-0">
                             <Label className="text-4xl">\{item.price}</Label>
                             <Label className="text-xl text-gray-400">
                               (100gあたり)
@@ -144,7 +144,7 @@ const GoogleMap = () => {
                           </div>
 
                           {/*set PurchaseAmounts*/}
-                          <Label className="mb-2">購入する(g)</Label>
+                          <Label className="mb-0">購入する(g)</Label>
                           <div className="flex gap-4">
                             <Input
                               type="number"

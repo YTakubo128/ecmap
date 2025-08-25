@@ -51,8 +51,8 @@ export default function CoffeeChart({
 
   return (
     <div>
-      <Card className="mb-8">
-        <CardHeader className="items-center pb-4">
+      <Card className="mb-0">
+        <CardHeader className="items-center pb-2">
           <CardTitle>コーヒーの特徴</CardTitle>
           <CardDescription>数値が高くなるほどクセが強いです</CardDescription>
         </CardHeader>
