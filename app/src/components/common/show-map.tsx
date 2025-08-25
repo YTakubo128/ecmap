@@ -34,7 +34,7 @@ const INITIAL_CAMERA = {
 
 const GoogleMap = () => {
   //DB:カートに入れる周り
-  const [inputPurchaseAmount, setInputPurchaseAmount] = useState(100);
+  const [inputPurchaseAmount] = useState(100);
 
   //googleMaps:宣言
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY;
@@ -115,11 +115,11 @@ const GoogleMap = () => {
                     {/*infos*/}
                     <div>
                       <CoffeeChart
-                        radarAroma={3}
-                        radarSourness={2}
-                        radarSweetness={3}
-                        radarRich={5}
-                        radarBitterness={1}
+                        radarAroma={item.radar_aroma}
+                        radarSourness={item.radar_sourness}
+                        radarSweetness={item.radar_sweetness}
+                        radarRich={item.radar_rich}
+                        radarBitterness={item.radar_bitterness}
                       />
 
                       <Label className="mb-1">価格</Label>
