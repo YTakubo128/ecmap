@@ -39,7 +39,7 @@ export const itemRouter = router({
       orderBy,
     });
 
-    console.log(items);
+    //console.log(items);
 
     return items;
   }),

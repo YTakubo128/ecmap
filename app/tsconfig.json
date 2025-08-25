@@ -25,7 +25,8 @@
       "@trpc/*": ["./src/app/api/trpc/[trpc]/*"],
       "@prisma/*": ["./prisma/*"],
       "@config/*": ["./src/config/*"],
-      "@constants/*": ["./src/constants/*"]
+      "@constants/*": ["./src/constants/*"],
+      "@image/*": ["./public/images/*"],
     },
     "typeRoots": ["node_modules/@types",],
   },
