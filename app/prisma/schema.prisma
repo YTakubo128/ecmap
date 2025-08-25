@@ -15,15 +15,21 @@ datasource db {
 }
 
 model Item {
-  id          Int       @id @default(autoincrement())
-  name        String
-  description String?
-  price       Int
-  categoryId  Int       @map("category_id")
-  image       String?
-  deleted_at  DateTime?
-  latitude    Decimal?
-  longitude   Decimal?
+  id               Int       @id @default(autoincrement())
+  name             String
+  description      String?
+  price            Int
+  categoryId       Int       @map("category_id")
+  image            String?
+  deleted_at       DateTime?
+  latitude         Decimal?
+  longitude        Decimal?
+  //radar coffee status
+  radar_aroma      Int       @default(0)
+  radar_sourness   Int       @default(0)
+  radar_sweetness  Int       @default(0)
+  radar_rich       Int       @default(0)
+  radar_bitterness Int       @default(0)
 
   category Category @relation(fields: [categoryId], references: [id])
 
