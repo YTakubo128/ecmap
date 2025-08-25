@@ -1,23 +1,29 @@
 // src/components/GoogleMap.tsx
-import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { TypographyP } from '../ui/typography';
+
+import {
+  AdvancedMarker,
+  APIProvider,
+  Map,
+  MapCameraChangedEvent,
+  MapCameraProps,
+} from '@vis.gl/react-google-maps';
+import { usePathname } from 'next/navigation';
+import { useCallback, useState } from 'react';
 import { trpc } from '@/app/_trpc/client-api';
 import { ItemWithCategory } from '@/app/api/trpc/[trpc]/items/schema';
-import { APIProvider, Map, MapCameraProps, MapCameraChangedEvent, AdvancedMarker } from '@vis.gl/react-google-maps';
-import { usePathname } from 'next/navigation';
+import { TypographyP } from '../ui/typography';
 
 const INITIAL_CAMERA = {
-  center: { lat: 35.68238, lng: 139.76556},
-  zoom: 4
-}
+  center: { lat: 35.68238, lng: 139.76556 },
+  zoom: 4,
+};
 
 const GoogleMap = () => {
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY;
   const path = usePathname();
   const isTop = path === '/';
 
-  const [searchText, setSearchText] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery] = useState('');
   const {
     data: items,
     isLoading,
@@ -28,7 +34,7 @@ const GoogleMap = () => {
 
   //カメラ制御周り
   const [cameraProps, setCameraProps] =
-  useState<MapCameraProps>(INITIAL_CAMERA);
+    useState<MapCameraProps>(INITIAL_CAMERA);
   const handleCameraChange = useCallback((ev: MapCameraChangedEvent) =>
     setCameraProps(ev.detail)
   );
@@ -49,27 +55,33 @@ const GoogleMap = () => {
     );
   }
 
-  console.log(items?.at(0)?.latitude);
-  // items?.map((item: ItemWithCategory) => (
-  //   console.log(Number(item))
-  // ))
+  //console.log(items?.at(0)?.latitude);
 
   return (
     <div>
-      {(googleMapsApiKey && isTop) && (
-        <div className='w-dvw h-dvh'>
+      {googleMapsApiKey && isTop && (
+        <div className="w-dvw h-dvh">
           <APIProvider apiKey={googleMapsApiKey}>
-            <Map {...cameraProps} onCameraChanged={handleCameraChange}>
-              {/* {items?.map((item: ItemWithCategory) => (
-                // <AdvancedMarker key={item.id} position={{lat: Number(item.latitude), lng: Number(item.longitude)}} />
-              ))}   */}
-            </Map>;
-          </APIProvider>  
+            <Map
+              {...cameraProps}
+              onCameraChanged={handleCameraChange}
+              mapId={'map'}
+            >
+              {items?.map((item: ItemWithCategory) => (
+                <AdvancedMarker
+                  key={item.id}
+                  position={{
+                    lat: Number(item.latitude),
+                    lng: Number(item.longitude),
+                  }}
+                />
+              ))}
+            </Map>
+          </APIProvider>
         </div>
       )}
-
     </div>
-  )
-}
+  );
+};
 
 export default GoogleMap;
