@@ -2,8 +2,9 @@
 
 import { trpc } from '@/app/_trpc/client-api';
 import { TypographyP } from '@/components/ui/typography';
+import ItemCart from './item-cart';
 
-type cartItem = {
+export type cartItem = {
   id: number;
   itemId: number;
   amount: number;
@@ -31,10 +32,8 @@ export default function Home() {
 
   return (
     <>
-      <p>カート</p>
-
       {items?.map((item: cartItem) => (
-        <TypographyP key={item.id}>{item.amount}</TypographyP>
+        <ItemCart key={item.id} cartItem={item} />
       ))}
     </>
   );

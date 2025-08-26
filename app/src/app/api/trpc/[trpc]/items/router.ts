@@ -47,15 +47,18 @@ export const itemRouter = router({
 
   //get one item
   item: publicProcedure.input(SearchItemSchema).query(async ({ input }) => {
-    const searchId = input;
+    try {
+      const searchId = input;
+      console.log(input);
 
-    const item = await prisma.item.findFirst({
-      where: {
-        id: searchId,
-      },
-    });
+      const item = await prisma.item.findUnique({
+        where: {
+          id: Number(searchId),
+        },
+      });
 
-    return item;
+      return item;
+    } catch {}
   }),
 
   //store item
