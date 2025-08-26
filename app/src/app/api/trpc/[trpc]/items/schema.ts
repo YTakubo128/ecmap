@@ -89,7 +89,7 @@ export type EditItemInput = z.infer<typeof EditItemSchema>;
  */
 export const AddCartSchema = z.object({
   itemId: z.number(),
-  amount: z.number()
+  amount: z.number(),
 });
 
 export type AddCartInput = z.infer<typeof AddCartSchema>;

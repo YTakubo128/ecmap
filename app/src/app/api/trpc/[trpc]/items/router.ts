@@ -128,6 +128,18 @@ export const itemRouter = router({
 
 //カートの処理
 export const cartRouter = router({
+  //get all cart items
+  index: publicProcedure.query(async () => {
+    const cartItems = await prisma.cart.findMany({
+      where: {
+        //deleted_at: null,
+      },
+    });
+
+    return cartItems;
+  }),
+
+  //add cart
   add: publicProcedure.input(AddCartSchema).mutation(async ({ input }) => {
     try {
       const addCart = await prisma.cart.create({
