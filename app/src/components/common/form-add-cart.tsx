@@ -28,7 +28,7 @@ export default function FormAddCart({ item }: Props) {
   //API送信
   const mutation = trpc.cartRouter.add.useMutation({
     onSuccess: () => {
-      toast.success(item.name + 'をカートに登録しました');
+      toast.success(`${item.name}をカートに登録しました`);
       form.reset();
     },
     onError: (error) => {
