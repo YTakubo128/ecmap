@@ -46,9 +46,10 @@ model Category {
 }
 
 model Cart {
-  id     Int @id @default(autoincrement())
-  itemId Int @default(12)
-  amount Int @default(0)
+  id         Int       @id @default(autoincrement())
+  itemId     Int       @default(12)
+  amount     Int       @default(0)
+  deleted_at DateTime?
 
   @@map("cart")
 }
