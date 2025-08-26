@@ -1,6 +1,9 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { trpc } from '@/app/_trpc/client-api';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import { TypographyP } from '@/components/ui/typography';
 import ItemCart from './item-cart';
 
@@ -10,9 +13,23 @@ export type cartItem = {
   amount: number;
 };
 
-export default function Home() {
+// function calcTotal(items: object) {
+//   var total = items.map(function (item){
+
+//   });
+
+//   return total;
+// }
+
+const Home: React.FC = () => {
   //カート内アイテム全件取得
   const { data: items, isLoading, isError } = trpc.cartRouter.index.useQuery();
+
+  console.log(items);
+
+  // if (items) {
+  //   calcTotal(items);
+  // }
 
   if (isLoading) {
     return (
@@ -36,7 +53,20 @@ export default function Home() {
         <ItemCart key={item.id} cartItem={item} />
       ))}
 
-      <div className="sticky bottom-0 w-full h-[240px] bg-gray-400/50 backdrop-blur"></div>
+      <div className="sticky bottom-0 w-full h-[240px] p-20 bg-gray-400/50 backdrop-blur flex items-center place-content-between">
+        <div className="flex gap-10">
+          <Label className="text-3xl">合計金額</Label>
+          <Label className="text-5xl">\0</Label>
+        </div>
+        <Button
+          size="lg"
+          className="bg-orange-300 text-black hover:bg-orange-400 hover:text-white"
+        >
+          購入を確定する
+        </Button>
+      </div>
     </>
   );
-}
+};
+
+export default Home;

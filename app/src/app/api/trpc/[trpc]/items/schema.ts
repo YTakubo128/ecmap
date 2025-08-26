@@ -93,3 +93,8 @@ export const AddCartSchema = z.object({
 });
 
 export type AddCartInput = z.infer<typeof AddCartSchema>;
+
+/**
+ * カート追加用のZodスキーマ
+ */
+export const DeleteCartSchema = z.number();

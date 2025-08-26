@@ -1,4 +1,7 @@
 import { Equal, X } from 'lucide-react';
+import type { Dispatch, SetStateAction } from 'react';
+import React from 'react';
+import { toast } from 'sonner';
 import { trpc } from '@/app/_trpc/client-api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -6,20 +9,41 @@ import { Label } from '@/components/ui/label';
 import { TypographyP } from '@/components/ui/typography';
 import type { cartItem } from './page';
 
-type Props = {
+interface Props {
   cartItem: cartItem;
-};
+}
 
-export default function ItemCart({ cartItem }: Props) {
-  const searchID = Number(cartItem.itemId);
-
+const ItemCart: React.FC<Props> = ({ cartItem }) => {
   const {
     data: item,
     isLoading,
     isError,
-  } = trpc.itemRouter.item.useQuery(searchID);
+  } = trpc.itemRouter.item.useQuery(cartItem.itemId);
 
-  console.log(item);
+  //合計金額計算
+  let isAdded = false;
+  if (item && !isAdded) {
+    const itemPrice = (item.price / 100) * cartItem.amount;
+    //console.log(itemPrice);
+    //handleAddTotal((prev) => prev + itemPrice);
+    isAdded = !isAdded;
+  }
+
+  //アイテム削除
+  const mutation = trpc.cartRouter.delete.useMutation({
+    onSuccess: () => {
+      toast.success('アイテムを削除しました');
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const handleDeleteClick = () => {
+    const id = cartItem.id;
+    console.log(id);
+    mutation.mutate(id);
+  };
 
   if (isLoading) {
     return (
@@ -49,7 +73,10 @@ export default function ItemCart({ cartItem }: Props) {
             <Label className="text-3xl">{`\\${(item.price / 100) * cartItem.amount}`}</Label>
           </div>
 
-          <Button className="w-[40px] h-[40px] rounded-full bg-red-600 hover:bg-red-700">
+          <Button
+            className="w-[40px] h-[40px] rounded-full bg-red-600 hover:bg-red-700"
+            onClick={handleDeleteClick}
+          >
             <X />
           </Button>
         </CardContent>
@@ -60,4 +87,6 @@ export default function ItemCart({ cartItem }: Props) {
       )}
     </Card>
   );
-}
+};
+
+export default ItemCart;

@@ -5,6 +5,7 @@ import { publicProcedure, router } from '@/server/trpc';
 import {
   AddCartSchema,
   CreateItemSchema,
+  DeleteCartSchema,
   DeleteItemSchema,
   EditItemSchema,
   SearchItemSchema,
@@ -135,7 +136,7 @@ export const cartRouter = router({
   index: publicProcedure.query(async () => {
     const cartItems = await prisma.cart.findMany({
       where: {
-        //deleted_at: null,
+        deleted_at: null,
       },
     });
 
@@ -161,4 +162,32 @@ export const cartRouter = router({
       });
     }
   }),
+
+  //delete from cart
+  delete: publicProcedure
+    .input(DeleteCartSchema)
+    .mutation(async ({ input }) => {
+      try {
+        const id = input;
+        const dateDelete = new Date();
+
+        // prismaに送信
+        const deleteItem = await prisma.cart.update({
+          where: {
+            id: id,
+          },
+          data: {
+            deleted_at: dateDelete,
+          },
+        });
+        return deleteItem;
+      } catch {
+        // その他の予期せぬエラー
+        throw new TRPCError({
+          code: 'INTERNAL_SERVER_ERROR',
+          message:
+            '予期せぬエラーが発生しました。時間をおいて再度お試しください。',
+        });
+      }
+    }),
 });
