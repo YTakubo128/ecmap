@@ -23,7 +23,9 @@ export function Header() {
       }
     >
       <div className="flex h-20 w-full items-center justify-between px-3">
-        <TypographyP className="text-lg font-bold">LATETOWN</TypographyP>
+        <Link href="/">
+          <TypographyP className="text-lg font-bold">LATETOWN</TypographyP>
+        </Link>
         <Link href={pages.cart.routerPath}>
           カート
           {/* <Image
