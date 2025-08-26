@@ -19,4 +19,9 @@ export const pages = {
     id: 'item/edit',
     isAdmin: true,
   },
+  cart: {
+    routerPath: '/cart',
+    id: 'cart',
+    isAdmin: false,
+  },
 };
