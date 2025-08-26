@@ -1,5 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
+import { trpc } from '@/app/_trpc/client-api';
 import {
   type AddCartInput,
   AddCartSchema,
@@ -23,8 +25,19 @@ export default function FormAddCart({ item }: Props) {
     },
   });
 
+  //API送信
+  const mutation = trpc.cartRouter.add.useMutation({
+    onSuccess: () => {
+      toast.success('商品を登録しました');
+      form.reset();
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
   const handleAddCartClick = (data: AddCartInput) => {
-    console.log('AddCartClick:' + data.amount + data.itemId);
+    mutation.mutate(data);
   };
   return (
     <div className="flex gap-4">

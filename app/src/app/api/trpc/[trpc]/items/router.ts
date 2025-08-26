@@ -3,6 +3,7 @@ import { TRPCError } from '@trpc/server';
 import { prisma } from '@/lib/prisma';
 import { publicProcedure, router } from '@/server/trpc';
 import {
+  AddCartSchema,
   CreateItemSchema,
   DeleteItemSchema,
   EditItemSchema,
@@ -122,5 +123,27 @@ export const itemRouter = router({
       });
       return editItem;
     } catch {}
+  }),
+});
+
+//カートの処理
+export const cartRouter = router({
+  add: publicProcedure.input(AddCartSchema).mutation(async ({ input }) => {
+    try {
+      const addCart = await prisma.cart.create({
+        data: {
+          ...input,
+        },
+      });
+
+      return addCart;
+    } catch {
+      // その他の予期せぬエラー
+      throw new TRPCError({
+        code: 'INTERNAL_SERVER_ERROR',
+        message:
+          '予期せぬエラーが発生しました。時間をおいて再度お試しください。',
+      });
+    }
   }),
 });
