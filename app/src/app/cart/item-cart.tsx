@@ -40,14 +40,16 @@ export default function ItemCart({ cartItem }: Props) {
   return (
     <Card className="m-4">
       {item ? (
-        <CardContent className="flex gap-10 items-center">
-          <Label className="text-3xl">{`${item.name}`}</Label>
-          <X />
-          <Label className="text-3xl">{`${cartItem.amount}g`}</Label>
-          <Equal />
-          <Label className="text-3xl">{`\\${(item.price / 100) * cartItem.amount}`}</Label>
+        <CardContent className="flex gap-10 items-center place-content-between">
+          <div className="flex gap-10 items-center">
+            <Label className="text-3xl">{`${item.name}`}</Label>
+            <X />
+            <Label className="text-3xl">{`${cartItem.amount}g`}</Label>
+            <Equal />
+            <Label className="text-3xl">{`\\${(item.price / 100) * cartItem.amount}`}</Label>
+          </div>
 
-          <Button className="w-[50px] h-[50px] rounded-full bg-red-600 hover:bg-red-700">
+          <Button className="w-[40px] h-[40px] rounded-full bg-red-600 hover:bg-red-700">
             <X />
           </Button>
         </CardContent>

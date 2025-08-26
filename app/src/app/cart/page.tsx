@@ -35,6 +35,8 @@ export default function Home() {
       {items?.map((item: cartItem) => (
         <ItemCart key={item.id} cartItem={item} />
       ))}
+
+      <div className="sticky bottom-0 w-full h-[240px] bg-gray-400/50 backdrop-blur"></div>
     </>
   );
 }
