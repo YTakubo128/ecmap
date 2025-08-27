@@ -13,23 +13,15 @@ export type cartItem = {
   amount: number;
 };
 
-// function calcTotal(items: object) {
-//   var total = items.map(function (item){
-
-//   });
-
-//   return total;
-// }
-
 const Home: React.FC = () => {
   //カート内アイテム全件取得
   const { data: items, isLoading, isError } = trpc.cartRouter.index.useQuery();
 
   console.log(items);
 
-  // if (items) {
-  //   calcTotal(items);
-  // }
+  if (items) {
+    const total = items.reduce((total, item) => total + item.item.price);
+  }
 
   if (isLoading) {
     return (

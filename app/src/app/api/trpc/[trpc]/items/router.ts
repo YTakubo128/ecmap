@@ -71,6 +71,7 @@ export const itemRouter = router({
           categoryId: Number(input.categoryId),
         },
       });
+
       return newItem;
     } catch {
       // その他の予期せぬエラー
@@ -137,6 +138,13 @@ export const cartRouter = router({
     const cartItems = await prisma.cart.findMany({
       where: {
         deleted_at: null,
+      },
+      include: {
+        item: {
+          select: {
+            price: true,
+          },
+        },
       },
     });
 

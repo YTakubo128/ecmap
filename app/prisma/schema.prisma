@@ -33,6 +33,8 @@ model Item {
 
   category Category @relation(fields: [categoryId], references: [id])
 
+  cart Cart[]
+
   @@map("items")
 }
 
@@ -47,9 +49,11 @@ model Category {
 
 model Cart {
   id         Int       @id @default(autoincrement())
-  itemId     Int       @default(12)
+  itemId     Int
   amount     Int       @default(0)
   deleted_at DateTime?
+
+  item Item @relation(fields: [itemId], references: [id])
 
   @@map("cart")
 }
