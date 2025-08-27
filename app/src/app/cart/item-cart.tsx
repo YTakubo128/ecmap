@@ -1,6 +1,5 @@
 import { Equal, X } from 'lucide-react';
-import type { Dispatch, SetStateAction } from 'react';
-import React from 'react';
+import type React from 'react';
 import { toast } from 'sonner';
 import { trpc } from '@/app/_trpc/client-api';
 import { Button } from '@/components/ui/button';
@@ -19,15 +18,6 @@ const ItemCart: React.FC<Props> = ({ cartItem }) => {
     isLoading,
     isError,
   } = trpc.itemRouter.item.useQuery(cartItem.itemId);
-
-  //合計金額計算
-  let isAdded = false;
-  if (item && !isAdded) {
-    const itemPrice = (item.price / 100) * cartItem.amount;
-    //console.log(itemPrice);
-    //handleAddTotal((prev) => prev + itemPrice);
-    isAdded = !isAdded;
-  }
 
   //アイテム削除
   const mutation = trpc.cartRouter.delete.useMutation({
@@ -70,7 +60,7 @@ const ItemCart: React.FC<Props> = ({ cartItem }) => {
             <X />
             <Label className="text-3xl">{`${cartItem.amount}g`}</Label>
             <Equal />
-            <Label className="text-3xl">{`\\${(item.price / 100) * cartItem.amount}`}</Label>
+            <Label className="text-3xl">{`\\${Math.round((item.price / 100) * cartItem.amount)}`}</Label>
           </div>
 
           <Button

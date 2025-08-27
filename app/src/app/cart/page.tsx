@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { trpc } from '@/app/_trpc/client-api';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -29,6 +28,9 @@ const Home: React.FC = () => {
     0
   );
 
+  //小数まるめ
+  const totalAmount = Math.round(total);
+
   console.log(total);
 
   if (isLoading) {
@@ -56,7 +58,7 @@ const Home: React.FC = () => {
       <div className="sticky bottom-0 w-full h-[240px] p-20 bg-gray-400/50 backdrop-blur flex items-center place-content-between">
         <div className="flex gap-10">
           <Label className="text-3xl">合計金額</Label>
-          <Label className="text-5xl">\{total}</Label>
+          <Label className="text-5xl">\{totalAmount}</Label>
         </div>
         <Button
           size="lg"
