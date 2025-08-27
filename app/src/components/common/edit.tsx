@@ -29,7 +29,7 @@ export function ItemEditForm({ editId }: Props) {
     isError,
   } = trpc.itemRouter.item.useQuery(editId);
 
-  console.log(typeof item?.categoryId);
+  //console.log(typeof item?.categoryId);
 
   const form = useForm<EditItemInput>({
     resolver: zodResolver(EditItemSchema),
@@ -65,7 +65,7 @@ export function ItemEditForm({ editId }: Props) {
 
   //API実行
   const handleSubmit = (data: EditItemInput) => {
-    console.log(data);
+    //console.log(data);
     mutation.mutate(data);
   };
 

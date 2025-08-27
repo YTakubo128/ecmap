@@ -31,7 +31,7 @@ const ItemCart: React.FC<Props> = ({ cartItem }) => {
 
   const handleDeleteClick = () => {
     const id = cartItem.id;
-    console.log(id);
+    //console.log(id);
     mutation.mutate(id);
   };
 

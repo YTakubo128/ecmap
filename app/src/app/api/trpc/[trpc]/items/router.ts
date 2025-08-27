@@ -50,7 +50,7 @@ export const itemRouter = router({
   item: publicProcedure.input(SearchItemSchema).query(async ({ input }) => {
     try {
       const searchId = input;
-      console.log(input);
+      //console.log(input);
 
       const item = await prisma.item.findUnique({
         where: {
