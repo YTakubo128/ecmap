@@ -16,11 +16,16 @@ export const pages = {
   },
   itemEdit: {
     routePath: '/admin/edit',
-    id: 'item/edit',
+    id: 'itemEdit',
     isAdmin: true,
   },
   cart: {
-    routerPath: '/cart',
+    routePath: '/cart',
+    id: 'cart',
+    isAdmin: false,
+  },
+  confirm: {
+    routePath: '/cart/orders',
     id: 'cart',
     isAdmin: false,
   },

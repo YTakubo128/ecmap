@@ -26,7 +26,7 @@ export function Header() {
         <Link href="/">
           <TypographyP className="text-lg font-bold">LATETOWN</TypographyP>
         </Link>
-        <Link href={pages.cart.routerPath}>
+        <Link href={pages.cart.routePath}>
           カート
           {/* <Image
             src="/images/icon_cart.png"

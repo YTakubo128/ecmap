@@ -1,9 +1,13 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import { v4 as uuidv4 } from 'uuid';
 import { trpc } from '@/app/_trpc/client-api';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { TypographyP } from '@/components/ui/typography';
+import { pages } from '@/config/site';
+
 import ItemCart from './item-cart';
 
 export type cartItem = {
@@ -31,7 +35,14 @@ const Home: React.FC = () => {
   //小数まるめ
   const totalAmount = Math.round(total);
 
-  console.log(total);
+  //購入処理
+  const router = useRouter();
+  const handleConfirmClick = () => {
+    const uniqueId = uuidv4();
+    console.log(`${pages.confirm.routePath}/${uniqueId}`);
+
+    router.push(`${pages.confirm.routePath}/${uniqueId}`);
+  };
 
   if (isLoading) {
     return (
@@ -63,6 +74,7 @@ const Home: React.FC = () => {
         <Button
           size="lg"
           className="bg-orange-300 text-black hover:bg-orange-400 hover:text-white"
+          onClick={handleConfirmClick}
         >
           購入を確定する
         </Button>
