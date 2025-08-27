@@ -1,6 +1,6 @@
 // src/components/GoogleMap.tsx
 
-import iconCoffee from '@image/icon_coffee.png';
+import iconPin from '@image/icon_pin.png';
 import {
   AdvancedMarker,
   APIProvider,
@@ -93,9 +93,9 @@ const GoogleMap = () => {
                       }}
                     >
                       <Image
-                        src={iconCoffee}
-                        width={30}
-                        height={30}
+                        src={iconPin}
+                        width={50}
+                        height={74.2}
                         alt="icon"
                       />
                     </AdvancedMarker>
