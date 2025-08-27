@@ -15,13 +15,21 @@ export type cartItem = {
 
 const Home: React.FC = () => {
   //カート内アイテム全件取得
-  const { data: items, isLoading, isError } = trpc.cartRouter.index.useQuery();
+  const {
+    data: items = [],
+    isLoading,
+    isError,
+  } = trpc.cartRouter.index.useQuery();
 
   console.log(items);
 
-  if (items) {
-    const total = items.reduce((total, item) => total + item.item.price);
-  }
+  const total = items.reduce(
+    (previoustotal, item) =>
+      previoustotal + (item.item.price / 100) * item.amount,
+    0
+  );
+
+  console.log(total);
 
   if (isLoading) {
     return (
@@ -48,7 +56,7 @@ const Home: React.FC = () => {
       <div className="sticky bottom-0 w-full h-[240px] p-20 bg-gray-400/50 backdrop-blur flex items-center place-content-between">
         <div className="flex gap-10">
           <Label className="text-3xl">合計金額</Label>
-          <Label className="text-5xl">\0</Label>
+          <Label className="text-5xl">\{total}</Label>
         </div>
         <Button
           size="lg"
