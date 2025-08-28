@@ -20,7 +20,9 @@
 ![How To Use](https://lateral.backlog.com/git/SAPPORO_INTERN_2025_8/sapporo_intern_2025/raw/feature/takubo.y/readme/user_image02.png)
 
 3. 商品情報が表示されます
+![How To Use](https://lateral.backlog.com/git/SAPPORO_INTERN_2025_8/sapporo_intern_2025/raw/feature/takubo.y/readme/user_image03.png)
 
+4. 買い物を楽しんでください
 
 # 使用方法(開発者向け)
 ## 開発環境
