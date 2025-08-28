@@ -13,10 +13,15 @@
 # 使用方法(開発者向け)
 ## 開発環境
 ### フロントエンド
-- Next.js   : フロント側の基本的な処理
-- Tailwind  : スタイル
-- shadcn    : UIライブラリ
-- visgl     : Google Maps API表示用[https://visgl.github.io/react-google-maps/](https://visgl.github.io/react-google-maps/)
+- Next.js           : フロント側の基本的な処理
+- Tailwind          : スタイル [https://tailwindcss.com/](https://tailwindcss.com/)
+- shadcn            : UIライブラリ [https://ui.shadcn.com/](https://ui.shadcn.com/)
+- visgl             : Google Maps API表示用 [https://visgl.github.io/react-google-maps/](https://visgl.github.io/react-google-maps/)
+- react-hook-form   : 
+
+### バックエンド
+- Prisma            : データベース [https://www.prisma.io/](https://www.prisma.io/)
+- tRPC              : API作成用 [https://trpc.io/](https://trpc.io/)
 
 1. 
 
