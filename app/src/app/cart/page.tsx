@@ -1,13 +1,13 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 import { v4 as uuidv4 } from 'uuid';
 import { trpc } from '@/app/_trpc/client-api';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { TypographyP } from '@/components/ui/typography';
 import { pages } from '@/config/site';
-
 import ItemCart from './item-cart';
 
 export type cartItem = {
@@ -37,10 +37,19 @@ const Home: React.FC = () => {
 
   //購入処理
   const router = useRouter();
+  const mutation = trpc.cartRouter.order.useMutation({
+    onSuccess: () => {
+      toast.success('購入完了!');
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
   const handleConfirmClick = () => {
     const uniqueId = uuidv4();
-    console.log(`${pages.confirm.routePath}/${uniqueId}`);
 
+    mutation.mutate();
     router.push(`${pages.confirm.routePath}/${uniqueId}`);
   };
 

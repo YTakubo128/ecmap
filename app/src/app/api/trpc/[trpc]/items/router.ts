@@ -198,4 +198,28 @@ export const cartRouter = router({
         });
       }
     }),
+
+  //order items
+  order: publicProcedure.mutation(async () => {
+    try {
+      const dateDelete = new Date();
+
+      const orderItems = await prisma.cart.updateMany({
+        where: {
+          deleted_at: null,
+        },
+        data: {
+          deleted_at: dateDelete,
+        },
+      });
+      return orderItems;
+    } catch {
+      // その他の予期せぬエラー
+      throw new TRPCError({
+        code: 'INTERNAL_SERVER_ERROR',
+        message:
+          '予期せぬエラーが発生しました。時間をおいて再度お試しください。',
+      });
+    }
+  }),
 });

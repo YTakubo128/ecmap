@@ -25,6 +25,8 @@ type Props = {
   radarSweetness: number;
   radarRich: number;
   radarBitterness: number;
+
+  className: string;
 };
 
 export default function CoffeeChart({
@@ -33,6 +35,7 @@ export default function CoffeeChart({
   radarSweetness,
   radarRich,
   radarBitterness,
+  className,
 }: Props) {
   //チャート回りの宣言
   const chartData = [
@@ -50,7 +53,7 @@ export default function CoffeeChart({
   } satisfies ChartConfig;
 
   return (
-    <div>
+    <div className={className}>
       <Card className="mb-0">
         <CardHeader className="items-center pb-2">
           <CardTitle>コーヒーの特徴</CardTitle>

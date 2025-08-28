@@ -40,11 +40,11 @@ export default function FormAddCart({ item }: Props) {
     mutation.mutate(data);
   };
   return (
-    <div className="flex gap-4">
+    <div className="flex w-full">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleAddCartClick)}
-          className="flex gap-4 items-end"
+          className="flex w-full items-end gap-5"
         >
           <NumberInput
             control={form.control}

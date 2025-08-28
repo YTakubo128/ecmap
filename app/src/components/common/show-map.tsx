@@ -102,47 +102,33 @@ const GoogleMap = () => {
                   </DialogTrigger>
 
                   {/* Contents */}
-                  <DialogContent className="sm:max-w-[75%]">
-                    <div className="flex gap-10 mx-auto">
-                      <div className="relative h-full w-auto border-r-4">
-                        <Image
-                          src={`/images/${item.image}`}
-                          width={3000}
-                          height={3000}
-                          alt="サムネ"
-                          className="object-cover h-full w-auto"
-                        />
-                      </div>
-                      <div>
-                        <DialogHeader>
-                          <DialogTitle className="font-black text-4xl">
-                            {item.name}
-                          </DialogTitle>
-                          <DialogDescription>
-                            {item.description}
-                          </DialogDescription>
-                        </DialogHeader>
-                        {/*infos*/}
-                        <div>
-                          <CoffeeChart
-                            radarAroma={item.radar_aroma}
-                            radarSourness={item.radar_sourness}
-                            radarSweetness={item.radar_sweetness}
-                            radarRich={item.radar_rich}
-                            radarBitterness={item.radar_bitterness}
-                          />
+                  <DialogContent className="">
+                    <DialogHeader>
+                      <DialogTitle className="font-black text-4xl">
+                        {item.name}
+                      </DialogTitle>
+                      <DialogDescription>{item.description}</DialogDescription>
+                    </DialogHeader>
+                    {/*infos*/}
+                    <div>
+                      <CoffeeChart
+                        radarAroma={item.radar_aroma}
+                        radarSourness={item.radar_sourness}
+                        radarSweetness={item.radar_sweetness}
+                        radarRich={item.radar_rich}
+                        radarBitterness={item.radar_bitterness}
+                        className="mb-4"
+                      />
 
-                          <Label className="mb-0">価格</Label>
-                          <div className="flex items-center gap-4 mb-0">
-                            <Label className="text-4xl">\{item.price}</Label>
-                            <Label className="text-xl text-gray-400">
-                              (100gあたり)
-                            </Label>
-                          </div>
-                        </div>
-                        <FormAddCart item={item} />
+                      <Label className="mb-0">価格</Label>
+                      <div className="flex items-center gap-4 mb-0">
+                        <Label className="text-4xl">\{item.price}</Label>
+                        <Label className="text-xl text-gray-400">
+                          (100gあたり)
+                        </Label>
                       </div>
                     </div>
+                    <FormAddCart item={item} />
                   </DialogContent>
                 </Dialog>
               ))}
