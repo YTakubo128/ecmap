@@ -82,7 +82,7 @@ const Home: React.FC = () => {
         </div>
         <Button
           size="lg"
-          className="bg-orange-300 text-black hover:bg-orange-400 hover:text-white"
+          className="w-[200px] h-[50px] rounded-full! bg-orange-300 text-black hover:bg-orange-400 hover:text-white"
           onClick={handleConfirmClick}
         >
           購入を確定する
