@@ -31,13 +31,14 @@
 1. クローン(お好きなツールでクローンしてください)
 2. .envの設定
 app直下に.envファイルを製作して以下のコードを打ち込んでください
-:::note info
+
+[!IMPORTANT]
 NEXT_PUBLIC_GOOGLE_MAP_API_KEYには取得したAPIキーを入れてください
-:::
-:::note alert
+
+[!CAUTION]
 APIキーは絶対にpublicな環境にあげないでください
-:::
-```app/.env
+
+```
 DATABASE_URL=postgresql://user:password@localhost:5433/2025-sapporo-intern-db?schema=public
 NODE_ENV=development
 
