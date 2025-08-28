@@ -79,7 +79,7 @@ npm install
 #開発用のマイグレーションを作成・適用(初回・DB更新時のみ)
 npx prisma migrate dev
 
-#既定のSeedをDBに登録
+#既定のSeedをDBに登録(初回のみ)
 
 npx prisma db seed
 
@@ -87,6 +87,9 @@ npx prisma db seed
 npm run dev
 
 ```
+
+正常に起動ができると以下のような画面が出てきます
+![Next.js正常に起動](https://lateral.backlog.com/git/SAPPORO_INTERN_2025_8/sapporo_intern_2025/tree/feature/takubo.y/readme/image.png)
 
 ----------
 2025年度 ラテラルシンキング　札幌インターン 課題で製作
