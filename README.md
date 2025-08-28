@@ -12,6 +12,9 @@
 
 ---------------
 
+# 使用方法(ユーザー向け)
+1. ![How To Use](https://lateral.backlog.com/git/SAPPORO_INTERN_2025_8/sapporo_intern_2025/raw/feature/takubo.y/readme/user_image01.png)
+
 # 使用方法(開発者向け)
 ## 開発環境
 ### フロントエンド
@@ -30,7 +33,7 @@
 - Docker            : 環境構築用
 - Node.js           : パッケージ管理
 
-### 導入方法
+### 導入方法(開発者向け)
 1. クローン(お好きなツールでクローンしてください)
 2. .envの設定
     `app`直下に`.env`ファイルを製作して以下のコードを打ち込んでください
@@ -89,7 +92,10 @@ npm run dev
 ```
 
 正常に起動ができると以下のような画面が出てきます
-![Next.js](https://lateral.backlog.com/git/SAPPORO_INTERN_2025_8/sapporo_intern_2025/raw/feature/takubo.y/readme/image.png)
+![Next.js](https://lateral.backlog.com/git/SAPPORO_INTERN_2025_8/sapporo_intern_2025/raw/feature/takubo.y/readme/dev_image01.png)
+
+`- Local:`で指定されたURLにアクセスするとアプリを見ることができます。
+
 
 ----------
 2025年度 ラテラルシンキング　札幌インターン 課題で製作
