@@ -58,7 +58,18 @@ export const itemRouter = router({
         },
       });
 
-      return item;
+      if (!item) {
+        return null;
+      }
+
+      const updateItem = {
+        ...item,
+        categoryId: item.categoryId.toString(),
+        latitude: Number(item.latitude),
+        longitude: Number(item.longitude),
+      };
+
+      return updateItem;
     } catch {}
   }),
 

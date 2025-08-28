@@ -39,7 +39,8 @@ export function ItemEditForm({ editId }: Props) {
       name: item?.name ?? '',
       description: item?.description ?? '',
       price: item?.price ?? 0,
-      categoryId: '',
+      categoryId: undefined,
+
       image: item?.image ?? null,
     },
   });
@@ -139,6 +140,22 @@ export function ItemEditForm({ editId }: Props) {
           options={categoryOptions}
           withAsterisk
           clearable
+        />
+
+        <NumberInput
+          control={form.control}
+          name="latitude"
+          label="緯度"
+          placeholder="緯度"
+          withAsterisk
+        />
+
+        <NumberInput
+          control={form.control}
+          name="longitude"
+          label="緯度"
+          placeholder="緯度"
+          withAsterisk
         />
 
         <SelectInput

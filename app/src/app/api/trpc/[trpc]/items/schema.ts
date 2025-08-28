@@ -68,7 +68,8 @@ export const EditItemSchema = z.object({
     .string()
     .trim()
     .max(180, { message: '商品説明は180文字以内である必要があります。' })
-    .optional(),
+    .optional()
+    .nullable(),
   price: z
     .number({
       invalid_type_error: '価格を入力してください。',
@@ -81,6 +82,8 @@ export const EditItemSchema = z.object({
       invalid_type_error: 'カテゴリを選択してください。',
     })
     .min(1, { message: 'カテゴリを選択してください。' }),
+  latitude: z.number(),
+  longitude: z.number(),
   image: z.string().trim().nullable().optional(),
 });
 
