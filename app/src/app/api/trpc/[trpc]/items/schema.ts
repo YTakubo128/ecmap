@@ -30,6 +30,8 @@ export const CreateItemSchema = z.object({
       invalid_type_error: 'カテゴリを選択してください。',
     })
     .min(1, { message: 'カテゴリを選択してください。' }),
+  latitude: z.number(),
+  longitude: z.number(),
   image: z.string().trim().nullable().optional(),
 });
 
@@ -53,7 +55,7 @@ export const SearchItemSchema = z.number();
 export const DeleteItemSchema = z.number();
 
 /**
- * アイテム（商品）作成用のZodスキーマ
+ * アイテム（商品）編集用のZodスキーマ
  */
 export const EditItemSchema = z.object({
   id: z.number(),

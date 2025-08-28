@@ -97,6 +97,22 @@ export function ItemCreateForm() {
           clearable
         />
 
+        <NumberInput
+          control={form.control}
+          name="latitude"
+          label="緯度"
+          placeholder="緯度"
+          withAsterisk
+        />
+
+        <NumberInput
+          control={form.control}
+          name="longitude"
+          label="緯度"
+          placeholder="緯度"
+          withAsterisk
+        />
+
         <SelectInput
           control={form.control}
           name="image"
