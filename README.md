@@ -28,6 +28,7 @@
 
 ### その他
 - Docker            : 環境構築用
+- Node.js           : パッケージ管理
 
 ### 導入方法
 1. クローン(お好きなツールでクローンしてください)
@@ -40,16 +41,52 @@
     [!CAUTION]
     APIキーは絶対にpublicな環境にあげないでください
     
-    ```
-    DATABASE_URL=postgresql://user:password@localhost:5433/2025-sapporo-intern-db?schema=public
-    NODE_ENV=development
-    
-    NEXT_PUBLIC_BASE_URL=http://localhost:3000
-    NEXT_PUBLIC_API_URL=http://localhost:3000/api/trpc
-    
-    NEXT_PUBLIC_GOOGLE_MAP_API_KEY=ここにGoogle maps API Keyを入力
-    ```
+```
+DATABASE_URL=postgresql://user:password@localhost:5433/2025-sapporo-intern-db?schema=public
+NODE_ENV=development
 
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:3000/api/trpc
+
+NEXT_PUBLIC_GOOGLE_MAP_API_KEY=ここにGoogle maps API Keyを入力
+```
+
+3. Dockerで環境構築
+    Dockerを使って環境を構築しますプロジェクト上でターミナルを立ち上げて以下のコマンドを実行します
+    (実行にはDocker Desktopが導入されていることが前提です)
+
+```
+cd docker/
+
+#dockerのイメージ構築
+docker compose build
+
+#コンテナの作成
+docker compose up -d
+
+```
+完了したらコンテナが立ち上がっていることを確認してください
+
+4. Next.jsの起動
+    Next.jsを起動してWebアプリを立ち上げます以下のコマンドを実行してください
+
+```
+cd app/
+
+#パッケージをインストール(初回のみ)
+npm install
+
+#開発用のマイグレーションを作成・適用(初回・DB更新時のみ)
+npx prisma migrate dev
+
+#既定のSeedをDBに登録
+
+npx prisma db seed
+
+#サーバーの起動
+npm run dev
+
+```
 
 ----------
 2025年度 ラテラルシンキング　札幌インターン 課題で製作
