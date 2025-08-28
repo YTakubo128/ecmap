@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { type EditItemInput, EditItemSchema } from '@trpc/items/schema';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { trpc } from '@/app/_trpc/client-api';
@@ -68,6 +69,12 @@ export function ItemEditForm({ editId }: Props) {
     //console.log(data);
     mutation.mutate(data);
   };
+
+  useEffect(() => {
+    if (item) {
+      form.reset(item);
+    }
+  }, [item, form.reset]);
 
   const categoryOptions =
     categories?.map((category) => ({
