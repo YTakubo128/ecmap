@@ -12,6 +12,7 @@
 
 # 使用方法(ユーザー向け)
 1. 起動するとこんな感じの画面が出てきます
-![How To Use 1](/_readme/image01.png)
+
+![How To Use 1](readme/image01.png)
 
 2025年度 ラテラルシンキング　札幌インターン 課題で製作
