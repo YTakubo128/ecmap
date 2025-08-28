@@ -1,5 +1,6 @@
 'use client';
 
+import { ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { buttonVariants } from '@/components/ui/button';
@@ -26,30 +27,29 @@ export function Header() {
         <Link href="/">
           <TypographyP className="text-lg font-bold">LATETOWN</TypographyP>
         </Link>
-        <Link href={pages.cart.routePath}>
-          カート
-          {/* <Image
-            src="/images/icon_cart.png"
-            width={75}
-            height={66}
-            alt="cart"
-          /> */}
-        </Link>
-        {isAdminPage ? (
+        <div className="flex items-center gap-10">
           <Link
-            href={pages.itemList.routePath}
-            className={buttonVariants({ variant: 'default' })}
+            href={pages.cart.routePath}
+            className={`${buttonVariants({ variant: 'default' })} rounded-full!`}
           >
-            商品一覧
+            <ShoppingCart />
           </Link>
-        ) : (
-          <Link
-            href={pages.admin.routePath}
-            className={buttonVariants({ variant: 'default' })}
-          >
-            管理者
-          </Link>
-        )}
+          {isAdminPage ? (
+            <Link
+              href={pages.itemList.routePath}
+              className={buttonVariants({ variant: 'default' })}
+            >
+              商品一覧
+            </Link>
+          ) : (
+            <Link
+              href={pages.admin.routePath}
+              className={buttonVariants({ variant: 'default' })}
+            >
+              管理者
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );

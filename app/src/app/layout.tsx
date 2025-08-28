@@ -1,9 +1,7 @@
 'use client';
 
 import './globals.css';
-import { usePathname } from 'next/navigation';
 import { Toaster } from 'sonner';
-import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import Provider from './_trpc/provider';
 
@@ -12,15 +10,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY;
-  const path = usePathname();
-  const isTop = path === '/';
-
   return (
-    <html lang="jp">
+    <html lang="ja">
       <head></head>
       <body>
-        <div className="flex min-h-screen flex-col">
+        <div className="flex max-h-screen flex-col overflow-hidden">
           <Header />
           <Provider>
             <Toaster position="bottom-right" richColors />
