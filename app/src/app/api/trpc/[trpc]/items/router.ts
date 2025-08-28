@@ -199,6 +199,7 @@ export const cartRouter = router({
             deleted_at: dateDelete,
           },
         });
+
         return deleteItem;
       } catch {
         // その他の予期せぬエラー

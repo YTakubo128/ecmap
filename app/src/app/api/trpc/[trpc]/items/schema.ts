@@ -32,6 +32,11 @@ export const CreateItemSchema = z.object({
     .min(1, { message: 'カテゴリを選択してください。' }),
   latitude: z.number(),
   longitude: z.number(),
+  radar_aroma: z.number(),
+  radar_sourness: z.number(),
+  radar_sweetness: z.number(),
+  radar_rich: z.number(),
+  radar_bitterness: z.number(),
   image: z.string().trim().nullable().optional(),
 });
 
@@ -84,6 +89,11 @@ export const EditItemSchema = z.object({
     .min(1, { message: 'カテゴリを選択してください。' }),
   latitude: z.number(),
   longitude: z.number(),
+  radar_aroma: z.number(),
+  radar_sourness: z.number(),
+  radar_sweetness: z.number(),
+  radar_rich: z.number(),
+  radar_bitterness: z.number(),
   image: z.string().trim().nullable().optional(),
 });
 

@@ -1,4 +1,5 @@
 import { Equal, X } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { toast } from 'sonner';
 import { trpc } from '@/app/_trpc/client-api';
@@ -19,10 +20,12 @@ const ItemCart: React.FC<Props> = ({ cartItem }) => {
     isError,
   } = trpc.itemRouter.item.useQuery(cartItem.itemId);
 
+  const router = useRouter();
   //アイテム削除
   const mutation = trpc.cartRouter.delete.useMutation({
     onSuccess: () => {
       toast.success('アイテムを削除しました');
+      router.refresh();
     },
     onError: (error) => {
       toast.error(error.message);
@@ -31,7 +34,6 @@ const ItemCart: React.FC<Props> = ({ cartItem }) => {
 
   const handleDeleteClick = () => {
     const id = cartItem.id;
-    //console.log(id);
     mutation.mutate(id);
   };
 

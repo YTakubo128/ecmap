@@ -29,7 +29,6 @@ export default function FormAddCart({ item }: Props) {
   const mutation = trpc.cartRouter.add.useMutation({
     onSuccess: () => {
       toast.success(`${item.name}をカートに登録しました`);
-      form.reset();
     },
     onError: (error) => {
       toast.error(error.message);
