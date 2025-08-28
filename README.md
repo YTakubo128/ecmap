@@ -13,7 +13,14 @@
 ---------------
 
 # 使用方法(ユーザー向け)
-1. ![How To Use](https://lateral.backlog.com/git/SAPPORO_INTERN_2025_8/sapporo_intern_2025/raw/feature/takubo.y/readme/user_image01.png)
+1. サイトを起動すると以下のような画面が開きます
+![How To Use](https://lateral.backlog.com/git/SAPPORO_INTERN_2025_8/sapporo_intern_2025/raw/feature/takubo.y/readme/user_image01.png)
+
+2. マップ上にあるピンをクリック!!
+![How To Use]()
+
+3. 商品情報が表示されます
+
 
 # 使用方法(開発者向け)
 ## 開発環境
@@ -45,7 +52,7 @@
     APIキーは絶対にpublicな環境にあげないでください
     
 ```
-DATABASE_URL=postgresql://user:password@localhost:5433/2025-sapporo-intern-db?schema=public
+DATABASE_URL=postgresql://<ユーザー名>:<パスワード>@localhost:5433/<データベース名>?schema=public
 NODE_ENV=development
 
 NEXT_PUBLIC_BASE_URL=http://localhost:3000
