@@ -10,11 +10,13 @@
 いつもお世話になっている製品も、外れて遠くの国の製品も、地図の中でいろいろと見比べてみて
 お好みの商品を探してみてください。
 
+---------------
+
 # 使用方法(開発者向け)
 ## 開発環境
 ### フロントエンド
 - Next.js           : フロント側の基本的な処理
-- Tailwind          : スタイル [https://tailwindcss.com/](https://tailwindcss.com/)
+- Tailwindcss       : スタイル [https://tailwindcss.com/](https://tailwindcss.com/)
 - shadcn            : UIライブラリ [https://ui.shadcn.com/](https://ui.shadcn.com/)
 - visgl             : Google Maps API表示用 [https://visgl.github.io/react-google-maps/](https://visgl.github.io/react-google-maps/)
 - react-hook-form   : フォーム作成用
@@ -30,22 +32,24 @@
 ### 導入方法
 1. クローン(お好きなツールでクローンしてください)
 2. .envの設定
-app直下に.envファイルを製作して以下のコードを打ち込んでください
+    `app`直下に`.env`ファイルを製作して以下のコードを打ち込んでください
 
-[!IMPORTANT]
-NEXT_PUBLIC_GOOGLE_MAP_API_KEYには取得したAPIキーを入れてください
+    [!IMPORTANT]
+    `NEXT_PUBLIC_GOOGLE_MAP_API_KEY`には取得したAPIキーを入れてください
+    
+    [!CAUTION]
+    APIキーは絶対にpublicな環境にあげないでください
+    
+    ```
+    DATABASE_URL=postgresql://user:password@localhost:5433/2025-sapporo-intern-db?schema=public
+    NODE_ENV=development
+    
+    NEXT_PUBLIC_BASE_URL=http://localhost:3000
+    NEXT_PUBLIC_API_URL=http://localhost:3000/api/trpc
+    
+    NEXT_PUBLIC_GOOGLE_MAP_API_KEY=ここにGoogle maps API Keyを入力
+    ```
 
-[!CAUTION]
-APIキーは絶対にpublicな環境にあげないでください
 
-```
-DATABASE_URL=postgresql://user:password@localhost:5433/2025-sapporo-intern-db?schema=public
-NODE_ENV=development
-
-NEXT_PUBLIC_BASE_URL=http://localhost:3000
-NEXT_PUBLIC_API_URL=http://localhost:3000/api/trpc
-
-NEXT_PUBLIC_GOOGLE_MAP_API_KEY=ここにGoogle maps API Keyを入力
-```
-
+----------
 2025年度 ラテラルシンキング　札幌インターン 課題で製作
