@@ -105,6 +105,19 @@ npm run dev
 
 `- Local:`で指定されたURLにアクセスするとアプリを見ることができます。
 
+### フロントの編集ディレクトリ
+`/app/src/~`
+
+画像はこちらから
+`/app/public/images/~`
+
+### バックエンドの編集ディレクトリ
+Prismaでモデル編集
+`/prisma/schema.prisma`
+
+API作成
+`app/src/app/api/trpc/[trpc]/~`
+
 
 ----------
 2025年度 ラテラルシンキング　札幌インターン 課題で製作
