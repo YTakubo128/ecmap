@@ -23,6 +23,8 @@ export function ItemCreateForm() {
       description: '',
       price: 0,
       categoryId: '',
+      latitude: 0,
+      longitude: 0,
       image: null,
     },
   });

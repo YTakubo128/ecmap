@@ -58,7 +58,7 @@ export function ItemEditForm({ editId }: Props) {
   const mutation = trpc.itemRouter.edit.useMutation({
     onSuccess: () => {
       toast.success('商品を編集しました');
-      form.reset();
+      router.back();
     },
     onError: (error) => {
       toast.error(error.message);

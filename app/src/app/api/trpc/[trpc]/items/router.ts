@@ -134,6 +134,8 @@ export const itemRouter = router({
           description: input.description,
           price: input.price,
           categoryId: parseInt(input.categoryId),
+          latitude: input.latitude,
+          longitude: input.longitude,
           image: input.image,
         },
       });
