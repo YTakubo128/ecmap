@@ -155,6 +155,7 @@ export const cartRouter = router({
       include: {
         item: {
           select: {
+            name: true,
             price: true,
           },
         },
@@ -237,3 +238,7 @@ export const cartRouter = router({
     }
   }),
 });
+
+export type CartWithItem = Prisma.PromiseReturnType<
+  typeof cartRouter.index
+>[number];

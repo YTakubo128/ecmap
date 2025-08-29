@@ -4,9 +4,9 @@ import iconPin from '@image/icon_pin.png';
 import {
   AdvancedMarker,
   APIProvider,
-  Map,
   type MapCameraChangedEvent,
   type MapCameraProps,
+  Map as Maps,
 } from '@vis.gl/react-google-maps';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -41,8 +41,9 @@ const GoogleMap = () => {
   //googleMaps:カメラ制御周り
   const [cameraProps, setCameraProps] =
     useState<MapCameraProps>(INITIAL_CAMERA);
-  const handleCameraChange = useCallback((ev: MapCameraChangedEvent) =>
-    setCameraProps(ev.detail)
+  const handleCameraChange = useCallback(
+    (ev: MapCameraChangedEvent) => setCameraProps(ev.detail),
+    []
   );
 
   //DB:データ全件取得
@@ -77,10 +78,12 @@ const GoogleMap = () => {
       {googleMapsApiKey && isTop && (
         <div className="w-dvw h-dvh">
           <APIProvider apiKey={googleMapsApiKey}>
-            <Map
+            <Maps
               {...cameraProps}
               onCameraChanged={handleCameraChange}
               mapId={'map'}
+              disableDefaultUI={true}
+              backgroundColor={'7b5544'}
             >
               {items?.map((item: ItemWithCategory) => (
                 <Dialog key={item.id}>
@@ -132,7 +135,7 @@ const GoogleMap = () => {
                   </DialogContent>
                 </Dialog>
               ))}
-            </Map>
+            </Maps>
           </APIProvider>
         </div>
       )}

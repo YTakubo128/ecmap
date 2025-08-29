@@ -8,13 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { TypographyP } from '@/components/ui/typography';
 import { pages } from '@/config/site';
+import type { CartWithItem } from '../api/trpc/[trpc]/items/router';
 import ItemCart from './item-cart';
-
-export type cartItem = {
-  id: number;
-  itemId: number;
-  amount: number;
-};
 
 const Home: React.FC = () => {
   //カート内アイテム全件取得
@@ -71,7 +66,7 @@ const Home: React.FC = () => {
 
   return (
     <>
-      {items?.map((item: cartItem) => (
+      {items?.map((item: CartWithItem) => (
         <ItemCart key={item.id} cartItem={item} />
       ))}
 
