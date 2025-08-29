@@ -21,11 +21,12 @@ const ItemCart: React.FC<Props> = ({ cartItem }) => {
   } = trpc.itemRouter.item.useQuery(cartItem.itemId);
 
   const router = useRouter();
+  const utils = trpc.useUtils();
   //アイテム削除
   const mutation = trpc.cartRouter.delete.useMutation({
     onSuccess: () => {
       toast.success('アイテムを削除しました');
-      router.refresh();
+      utils.cartRouter.index.invalidate();
     },
     onError: (error) => {
       toast.error(error.message);
@@ -35,6 +36,7 @@ const ItemCart: React.FC<Props> = ({ cartItem }) => {
   const handleDeleteClick = () => {
     const id = cartItem.id;
     mutation.mutate(id);
+    router.refresh();
   };
 
   if (isLoading) {
