@@ -88,6 +88,9 @@ cd app/
 #パッケージをインストール(初回のみ)
 npm install
 
+#prismaのDB作成(初回のみ)
+npx prisma generate
+
 #開発用のマイグレーションを作成・適用(初回・DB更新時のみ)
 npx prisma migrate dev
 
