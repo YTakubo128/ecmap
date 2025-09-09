@@ -1,5 +1,6 @@
 'use client';
 
+import { ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { buttonVariants } from '@/components/ui/button';
@@ -8,30 +9,47 @@ import { pages } from '@/config/site';
 
 export function Header() {
   const pathname = usePathname();
+  const isTop = pathname === '/';
 
   const isAdminPage = Object.values(pages).some(
     (page) => page.isAdmin && pathname.startsWith(page.routePath)
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
+    <header
+      className={
+        isTop
+          ? 'absolute top-0 z-50 w-full border-b bg-background/50 backdrop-blur'
+          : 'top-0 z-50 w-full border-b bg-background/50 backdrop-blur'
+      }
+    >
       <div className="flex h-20 w-full items-center justify-between px-3">
-        <TypographyP className="text-lg font-bold">LATETOWN</TypographyP>
-        {isAdminPage ? (
+        <Link href="/">
+          <TypographyP className="text-lg font-bold">LATETOWN</TypographyP>
+        </Link>
+        <div className="flex items-center gap-10">
           <Link
-            href={pages.itemList.routePath}
-            className={buttonVariants({ variant: 'default' })}
+            href={pages.cart.routePath}
+            className={`${buttonVariants({ variant: 'default' })} rounded-full!`}
           >
-            商品一覧
+            <ShoppingCart />
           </Link>
-        ) : (
-          <Link
-            href={pages.admin.routePath}
-            className={buttonVariants({ variant: 'default' })}
-          >
-            管理者
-          </Link>
-        )}
+          {isAdminPage ? (
+            <Link
+              href={pages.itemList.routePath}
+              className={buttonVariants({ variant: 'default' })}
+            >
+              商品一覧
+            </Link>
+          ) : (
+            <Link
+              href={pages.admin.routePath}
+              className={buttonVariants({ variant: 'default' })}
+            >
+              管理者
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );

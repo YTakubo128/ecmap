@@ -15,14 +15,25 @@ datasource db {
 }
 
 model Item {
-  id          Int     @id @default(autoincrement())
-  name        String
-  description String?
-  price       Int
-  categoryId  Int     @map("category_id")
-  image       String?
+  id               Int       @id @default(autoincrement())
+  name             String
+  description      String?
+  price            Int
+  categoryId       Int       @map("category_id")
+  image            String?
+  deleted_at       DateTime?
+  latitude         Decimal   @default(43.06206372951715)
+  longitude        Decimal   @default(141.3547558850882)
+  //radar coffee status
+  radar_aroma      Int       @default(0)
+  radar_sourness   Int       @default(0)
+  radar_sweetness  Int       @default(0)
+  radar_rich       Int       @default(0)
+  radar_bitterness Int       @default(0)
 
   category Category @relation(fields: [categoryId], references: [id])
+
+  cart Cart[]
 
   @@map("items")
 }
@@ -34,4 +45,15 @@ model Category {
   description String?
 
   @@map("categories")
+}
+
+model Cart {
+  id         Int       @id @default(autoincrement())
+  itemId     Int
+  amount     Int       @default(0)
+  deleted_at DateTime?
+
+  item Item @relation(fields: [itemId], references: [id])
+
+  @@map("cart")
 }

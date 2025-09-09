@@ -1,0 +1,6 @@
+-- AlterTable
+ALTER TABLE "items" ADD COLUMN     "radar_aroma" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "radar_bitterness" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "radar_rich" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "radar_sourness" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "radar_sweetness" INTEGER NOT NULL DEFAULT 0;

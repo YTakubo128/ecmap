@@ -23,6 +23,8 @@ export function ItemCreateForm() {
       description: '',
       price: 0,
       categoryId: '',
+      latitude: 0,
+      longitude: 0,
       image: null,
     },
   });
@@ -36,6 +38,7 @@ export function ItemCreateForm() {
 
   const { data: categories } = trpc.categoryRouter.list.useQuery();
 
+  //API送信
   const mutation = trpc.itemRouter.store.useMutation({
     onSuccess: () => {
       toast.success('商品を登録しました');
@@ -46,6 +49,7 @@ export function ItemCreateForm() {
     },
   });
 
+  //API実行
   const handleSubmit = (data: CreateItemInput) => {
     mutation.mutate(data);
   };
@@ -93,6 +97,22 @@ export function ItemCreateForm() {
           options={categoryOptions}
           withAsterisk
           clearable
+        />
+
+        <NumberInput
+          control={form.control}
+          name="latitude"
+          label="緯度"
+          placeholder="緯度"
+          withAsterisk
+        />
+
+        <NumberInput
+          control={form.control}
+          name="longitude"
+          label="緯度"
+          placeholder="緯度"
+          withAsterisk
         />
 
         <SelectInput
